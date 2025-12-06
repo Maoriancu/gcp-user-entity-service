@@ -7,7 +7,7 @@ async function bootstrap() {
 
   // Enable CORS for frontend
   app.enableCors({
-    origin: process.env.FRONTEND_URL || true, // Allow all origins in development
+    origin: process.env.FRONTEND_URL || '*', // allow all if undefined
     credentials: true,
   });
 
@@ -19,7 +19,9 @@ async function bootstrap() {
     }),
   );
 
-  const port = process.env.PORT || 8080;
+  // Parse port as a number
+  const port = parseInt(process.env.PORT || '8080', 10);
+
   await app.listen(port);
   console.log(`Application is running on: http://localhost:${port}`);
 }
