@@ -22,9 +22,13 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: production
+      args:
+        VITE_API_URL: http://backend:8080
     container_name: user-entity-frontend
     ports:
       - "80:80"
+    environment:
+      - VITE_API_URL=http://35.232.70.71:8080
     depends_on:
       - backend
     restart: unless-stopped
